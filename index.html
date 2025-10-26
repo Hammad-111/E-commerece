@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopModern - Portfolio Theme</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            color: #d1d5db; /* Default light gray text */
+            
+            /* Dark Navy/Blue Background (like portfolio) */
+            background-color: #0a0f1f; /* Dark background */
+            min-height: 100vh;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Portfolio Glass Base Style */
+        .portfolio-glass {
+            background: rgba(26, 30, 50, 0.5); /* Dark blueish glass */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle light border */
+            /* Soft blue glow effect from portfolio */
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.15); 
+            border-radius: 12px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Header Style */
+        #navbar {
+            background: rgba(10, 15, 31, 0.8); /* Darker, slightly transparent bg */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        #navbar.header-scrolled {
+            background: rgba(10, 15, 31, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero section text */
+        .hero-text {
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Hero Section Card Specific Hover/Transform */
+        .hero-glass-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            /* Inherits portfolio-glass styles */
+        }
+        .hero-glass-card:hover {
+            transform: scale(1.02) rotateY(5deg); /* Slight flip and scale */
+            box-shadow: 0 0 80px rgba(59, 130, 246, 0.3); /* Stronger glow on hover */
+        }
+
+
+        /* Product Card: Portfolio Glass Style */
+        .product-card {
+            /* Use the portfolio glass base */
+            background: rgba(26, 30, 50, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            color: #d1d5db;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(26, 30, 50, 0.7); /* Slightly lighter on hover */
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.25); /* Stronger glow on hover */
+        }
+        
+        /* Product Image: Zoom effect */
+        .product-card-image {
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .product-card-image {
+            transform: scale(1.1);
+        }
+
+        /* Primary Button (Bright Blue) */
+        .btn-primary {
+            background-color: #3b82f6; /* Bright Blue */
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: #2563eb; /* Darker Blue */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Secondary Button (Dark Glass) */
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* "Add to Cart" button: Slide-in effect (Now Primary Blue) */
+        .add-to-cart-btn {
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out, background-color 0.2s ease, box-shadow 0.2s ease;
+            background-color: #3b82f6; /* Bright Blue */
+            color: white;
+            font-weight: 600;
+        }
+        
+        .product-card:hover .add-to-cart-btn {
+            transform: translateY(0);
+        }
+        .add-to-cart-btn:hover {
+            background-color: #2563eb; /* Darker Blue */
+        }
+
+        /* Header Icon Hovers */
+        .header-icon {
+            transition: all 0.2s ease-in-out;
+            color: white;
+        }
+        .header-icon:hover {
+            transform: scale(1.15) rotate(5deg);
+            color: #3b82f6; /* Bright Blue */
+        }
+        
+        /* Nav/Footer Link Hovers */
+        .nav-link {
+            color: white;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            color: #3b82f6; /* Bright Blue */
+        }
+        .footer-link {
+            transition: all 0.2s ease-in-out;
+            color: #d1d5db; /* Light gray */
+        }
+        .footer-link:hover {
+            color: #3b82f6; /* Bright Blue */
+            transform: translateX(4px);
+        }
+        
+        /* Newsletter Input (Dark Theme) */
+        .newsletter-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px 0 0 8px;
+            transition: all 0.2s ease-in-out;
+        }
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Toast Notification (Dark Glassy) */
+        #toast-notification {
+            /* REMOVED fixed positioning from here, added Tailwind classes to element */
+            background: rgba(26, 30, 50, 0.8); /* Dark Glassy toast */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2); /* Soft glow */
+            transform: translateX(200%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 100;
+        }
+        #toast-notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Category Card: Secondary Button Style */
+        .category-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease-in-out;
+            color: #d1d5db;
+        }
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="navbar" class="sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-extrabold text-white">
+                ShopModern
+            </a>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#shop" class="nav-link">Shop</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+            
+            <!-- Header Icons -->
+            <div class="flex items-center space-x-4">
+                <button class="header-icon">
+                    <!-- Search Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <a href="login.html" class="header-icon">
+                    <!-- User Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </a>
+                <button class="header-icon relative">
+                    <!-- Cart Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                    <!-- Cart count badge -->
+                    <span class="absolute -top-2 -right-2 bg-blue-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">3</span>
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-500">
+                    <!-- Menu Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2 border-t border-white border-opacity-10" style="background: rgba(10, 15, 31, 0.95); backdrop-filter: blur(12px);">
+            <a href="#" class="block nav-link px-2 py-1">Home</a>
+            <a href="#shop" class="block nav-link px-2 py-1">Shop</a>
+            <a href="#categories" class="block nav-link px-2 py-1">Categories</a>
+            <a href="#about" class="block nav-link px-2 py-1">About</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="relative h-auto w-full flex items-center justify-center text-center text-white py-20 sm:py-32">
+            
+            <div class="portfolio-glass hero-glass-card p-6 sm:p-16 max-w-4xl mx-auto z-10 text-white">
+                <h1 class="hero-text text-3xl sm:text-6xl font-extrabold mb-4 leading-tight">New Collection Arrived</h1>
+                <p class="hero-text text-base sm:text-xl font-medium mb-8 max-w-2xl mx-auto opacity-80">Discover the latest trends in fashion. Quality and style guaranteed.</p>
+                <a href="#shop" class="btn-primary font-bold py-3 px-8 text-lg">
+                    Shop Now
+                </a>
+            </div>
+        </section>
+        
+        <!-- Categories Section -->
+        <section id="categories" class="py-12 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center mb-12 hero-text">Explore Categories</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                    
+                    <!-- Category Card 1 -->
+                    <a href="#" class="category-card p-6 sm:p-8 text-center portfolio-glass">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Tech Wear</h3>
+                        <p class="text-gray-300 opacity-80">Advanced Apparel</p>
+                    </a>
+                    
+                    <!-- Category Card 2 -->
+                    <a href="#" class="category-card p-6 sm:p-8 text-center portfolio-glass">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Cyber Gadgets</h3>
+                        <p class="text-gray-300 opacity-80">Innovative Devices</p>
+                    </a>
+                    
+                    <!-- Category Card 3 -->
+                    <a href="#" class="category-card p-6 sm:p-8 text-center portfolio-glass">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Digital Art</h3>
+                        <p class="text-gray-300 opacity-80">Unique Collectibles</p>
+                    </a>
+                    
+                    <!-- Category Card 4 -->
+                    <a href="#" class="category-card p-6 sm:p-8 text-center portfolio-glass">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Neo Home</h3>
+                        <p class="text-gray-300 opacity-80">Futuristic Living</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section id="shop" class="py-12 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center mb-12 hero-text">Featured Products</h2>
+                
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                    
+                    <!-- Product Card 1 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=400&auto=format&fit=crop" 
+                                 alt="Quantum Jacket" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Quantum Jacket</h3>
+                            <p class="text-lg font-bold text-blue-400">$299.00</p>
+                        </div>
+                        <!-- Add to Cart Button (Slides in) -->
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=400&auto=format&fit=crop" 
+                                 alt="Neuro Headset" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Neuro Headset</h3>
+                            <p class="text-lg font-bold text-blue-400">$449.00</p>
+                        </div>
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?q=80&w=400&auto=format&fit=crop" 
+                                 alt="Aether Drone" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Aether Drone</h3>
+                            <p class="text-lg font-bold text-blue-400">$699.00</p>
+                        </div>
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="https://images.unsplash.com/photo-1542496658-60b96a05e0c9?q=80&w=400&auto=format&fit=crop" 
+                                 alt="Chrono Watch" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Chrono Watch</h3>
+                            <p class="text-lg font-bold text-blue-400">$199.00</p>
+                        </div>
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+                    
+                    <!-- Product Card 5 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="httpsS://images.unsplash.com/photo-1593359677879-a4bb92f82d7f?q=80&w=400&auto=format&fit=crop" 
+                                 alt="Plasma Screen" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Plasma Screen</h3>
+                            <p class="text-lg font-bold text-blue-400">$899.00</p>
+                        </div>
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <!-- Product Card 6 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="https://images.unsplash.com/photo-1606219803035-9A1b2c75b871?q=80&w=400&auto=format&fit=crop" 
+                                 alt="Hover Board" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Hover Board</h3>
+                            <p class="text-lg font-bold text-blue-400">$599.00</p>
+                        </div>
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <!-- Product Card 7 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="httpsReadMe" 
+                                 alt="Datalink Glasses" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Datalink Glasses</h3>
+                            <p class="text-lg font-bold text-blue-400">$349.00</p>
+                        </div>
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <!-- Product Card 8 -->
+                    <div class="product-card relative">
+                        <div class="overflow-hidden rounded-t-lg">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ab?q=80&w=400&auto=format&fit=crop" 
+                                 alt="Bio Footwear" 
+                                 class="product-card-image w-full h-64 sm:h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/400x500/0a1b2a/e2e8f0?text=Image+Error'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Bio Footwear</h3>
+                            <p class="text-lg font-bold text-blue-400">$179.00</p>
+                        </div>
+                        <button class="add-to-cart-btn absolute bottom-0 left-0 w-full font-bold py-3">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-12 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="portfolio-glass p-8 sm:p-12 max-w-4xl mx-auto text-center text-white">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-6 hero-text">About ShopModern</h2>
+                    <p class="text-base sm:text-lg text-gray-200 leading-relaxed opacity-80">
+                        Welcome to ShopModern, your gateway to the future of retail. We curate cutting-edge products across tech-wear, cyber gadgets, digital art, and neo-home essentials, focusing on innovation and aesthetic.
+                    </p>
+                    <p class="text-base sm:text-lg text-gray-200 leading-relaxed mt-4 opacity-80">
+                        Established in a digital realm, ShopModern is dedicated to bringing you unique and futuristic items that redefine modern living. Join us in exploring tomorrow's trends, today.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="page-footer" class="portfolio-glass py-12 text-white mt-12 sm:mt-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- Footer Column 1 -->
+            <div>
+                <h3 class="text-2xl font-bold mb-4 text-white">ShopModern</h3>
+                <p class="text-gray-300 opacity-80">Future-forward shopping experience.</p>
+            </div>
+            
+            <!-- Footer Column 2 -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="footer-link">Home</a></li>
+                    <li><a href="#shop" class="footer-link">Shop</a></li>
+                    <li><a href="#categories" class="footer-link">Categories</a></li>
+                    <li><a href="#about" class="footer-link">About Us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Footer Column 3 -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Help</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="footer-link">FAQ</a></li>
+                    <li><a href="#" class="footer-link">Shipping & Returns</a></li>
+                    <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <!-- Footer Column 4 (Newsletter) -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Newsletter</h4>
+                <p class="text-gray-300 mb-4 opacity-80">Subscribe for exclusive offers!</p>
+                <form class="flex">
+                    <input type="email" placeholder="Your email" class="newsletter-input w-full px-4 py-2 focus:outline-none">
+                    <button class="btn-primary px-4 py-2 rounded-l-none">
+                        Go
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 border-t border-white border-opacity-10 pt-8 mt-8">
+            &copy; 2025 ShopModern. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-4 right-4 flex items-center space-x-3">
+        <!-- Check Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"/></svg>
+        <span class="font-medium">Added to cart!</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navbar = document.getElementById('navbar');
+
+            // Toggle mobile menu
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Add shadow to header on scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('header-scrolled');
+                } else {
+                    navbar.classList.remove('header-scrolled');
+                }
+            });
+
+            // Toast Notification Logic
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            const toast = document.getElementById('toast-notification');
+            let toastTimeout;
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (toastTimeout) {
+                        clearTimeout(toastTimeout);
+                    }
+                    toast.classList.add('show');
+                    toastTimeout = setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, 3000);
+                });
+            });
+
+            // Smooth scroll for nav links (FIXED with header offset)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault(); // Prevent default hash behavior
+
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+
+                    const targetId = this.getAttribute('href');
+                    
+                    if (targetId === '#') {
+                        // Agar link sirf '#' hai, toh page ke top par jao
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            // Header ki height calculate karo
+                            const header = document.getElementById('navbar');
+                            // Header ki height (ya 0 agar header na mile)
+                            const headerHeight = header ? header.offsetHeight : 0; 
+                            
+                            // Target position calculate karo (element ki position + scroll - header ki height)
+                            // Is baar 20px buffer hata diya hai, taaki bilkul header ke neeche rukay
+                            const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight; 
+
+                            // Sahi position par smoothly scroll karo
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
